@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"from src.models import Session, Block, Movement; from src.timer_engine import TimerEngine, TimerState; from src.audio import AudioCues; from src.storage import save, load_all; print\\('Core imports OK'\\)\")",
+      "Bash(python3 -c \"from src.models import Session, Block, Movement; from src.timer_engine import TimerEngine, TimerState; from src.audio import AudioCues; from src.storage import save, load_all; print\\('Core imports OK'\\)\")",
+      "Bash(uv init *)",
+      "Bash(uv add *)",
+      "Bash(uv --version)",
+      "Bash(uv run *)"
+    ]
+  }
+}
