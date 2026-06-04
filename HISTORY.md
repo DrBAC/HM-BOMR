@@ -31,3 +31,35 @@ Started from a voice note / plan document (`plan.md`). The motivation: generatin
 - Voice input (mentioned in plan as MVP feature)
 - Completed session history / log
 - iOS target (future, post-Python MVP)
+
+---
+
+## Session 2 — 2026-06-04
+
+### Issues hit and fixes applied
+
+**Tkinter not found**
+- Error: `ModuleNotFoundError: No module named '_tkinter'`
+- Cause: Homebrew Python 3.14 doesn't bundle Tk by default.
+- Fix: `brew install python-tk@3.14`
+
+**`.env` not loaded**
+- Error: `Could not resolve authentication method` — API key not found.
+- Cause: `uv run` does not auto-load `.env` without `--env-file`. Previous assumption was wrong.
+- Fix: added `python-dotenv` (`uv add python-dotenv`); `main.py` now calls `load_dotenv()` before anything else.
+
+**Insufficient API credits**
+- Error: HTTP 400 — credit balance too low.
+- Fix needed: top up at console.anthropic.com → Billing. No code change required.
+
+### State at end of session
+- All code is written and structurally sound.
+- Environment and `.env` loading are correctly wired up.
+- App cannot be fully tested until API credits are added.
+- No further code changes were made.
+
+### Next steps when resuming
+1. Add credits at console.anthropic.com → Billing.
+2. Run `uv run main.py` and test the full flow: describe workout → Generate → Review → Start timer.
+3. Check UI layout — it hasn't been visually tested yet; expect minor tweaks needed.
+4. Consider voice input as the next feature once the core loop is validated.
